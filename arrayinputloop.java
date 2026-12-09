@@ -20,7 +20,7 @@ public class arrayinputloop {
             System.out.print("Enter number " + (i + 1) + ": ");
             while (!input.hasNextInt()) {
                 System.out.print("Invalid input. Enter an integer: ");
-                input.next(); // discard bad input
+                input.next();
             }
             numbers[i] = input.nextInt();
             sum += numbers[i];
