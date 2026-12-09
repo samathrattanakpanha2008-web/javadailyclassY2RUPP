@@ -16,7 +16,7 @@ public class kindofloop {
                     for (i = 0; i <= n; i++) {
                         sum = sum + i;
                     }
-                    System.out.println("sum" + sum);
+
                     break;
 
                 case 2:
@@ -28,7 +28,7 @@ public class kindofloop {
                         sum = sum + i;
                         i++;
                     }
-                    System.out.println("sum" + sum);
+
                     break;
                 case 3:
                     System.out.println("do while loop");
@@ -39,7 +39,7 @@ public class kindofloop {
                         sum = sum + i;
                         i++;
                     } while (i <= n);
-                    System.out.println("sum" + sum);
+
                     break;
                 case 4:
                     System.out.println("Label loop");
@@ -55,13 +55,17 @@ public class kindofloop {
                         }
 
                     }
-                    System.out.println("sum" + sum);
+
                     break;
 
                 case 5:
                     System.out.println("exit");
 
             }
+            if (option >= 1 && option <= 4) {
+                System.out.println("sum of number:" + sum);
+            }
+
         } while (option != 5);
 
         input.close();
