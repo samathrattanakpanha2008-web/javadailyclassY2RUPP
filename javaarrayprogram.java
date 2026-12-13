@@ -55,7 +55,7 @@ public class javaarrayprogram {
                     System.out.println("Sorted c: " + Arrays.toString(c));
                     break;
 
-                case 2: // Update
+                case 2:
                     System.out.print("Index to update: ");
                     int ui = input.nextInt();
                     if (ui >= 0 && ui < c.length) {
@@ -67,7 +67,7 @@ public class javaarrayprogram {
                     }
                     break;
 
-                case 3: // Delete
+                case 3:
                     System.out.print("Index to delete: ");
                     int di = input.nextInt();
                     if (di >= 0 && di < c.length) {
@@ -86,7 +86,7 @@ public class javaarrayprogram {
                     }
                     break;
 
-                case 4: // Insert
+                case 4:
                     System.out.print("Index to insert at: ");
                     int ii = input.nextInt();
                     if (ii >= 0 && ii <= c.length) {
@@ -107,7 +107,7 @@ public class javaarrayprogram {
                     }
                     break;
 
-                case 5: // Search
+                case 5:
                     System.out.print("Value to search: ");
                     int key = input.nextInt();
                     int found = -1;
