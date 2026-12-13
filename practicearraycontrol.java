@@ -84,6 +84,6 @@ public class practicearraycontrol {
                 break;
 
         }
-
+        input.close();
     }
 }
