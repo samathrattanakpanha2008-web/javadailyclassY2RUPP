@@ -23,6 +23,7 @@ public class practicearray3 {
         }
         System.out.println("array of a:" + Arrays.toString(a));
         System.out.println("array of b:" + Arrays.toString(b));
+        input.close();
 
     }
 
