@@ -47,37 +47,43 @@ class function {
         return area;
     }
 
-    public static int menu() {
+    public static void menu() {
         Scanner input = new Scanner(System.in);
-        System.out.println("calculate area of rectangle");
-        System.out.println("arae1: static method without parameter");
-        System.out.println("area2: non-static method with parameter");
-        System.out.println("area3: static method with parameter");
-        System.out.println("area4: static method without parameter");
-        System.out.println("Please select an option");
-        System.out.println("1.area1");
-        System.out.println("2.area2");
-        System.out.println("3.area3");
-        System.out.println("4.area4");
-        System.out.println("5.exit");
-        System.out.println("you may enter your choice here:");
-        int option = input.nextInt();
-        switch (option) {
-            case 1:
-                area1();
-                break;
-            case 2:
-                function f = new function();
-                f.area2(0, 0);
-                break;
-            case 3:
-                area3(0, 0);
-                break;
-            case 4:
-                area4();
-                break;
-        }
-        return option;
+        int option;
+        do {
+            System.out.println("calculate area of rectangle");
+            System.out.println("arae1: static method without parameter");
+            System.out.println("area2: non-static method with parameter");
+            System.out.println("area3: static method with parameter");
+            System.out.println("area4: static method without parameter");
+            System.out.println("\nPlease select an option");
+            System.out.println("1.area1");
+            System.out.println("2.area2");
+            System.out.println("3.area3");
+            System.out.println("4.area4");
+            System.out.println("5.exit");
+            System.out.println("you may enter your choice here:");
+            option = input.nextInt();
+            switch (option) {
+                case 1:
+                    area1();
+                    break;
+                case 2:
+                    function f = new function();
+                    f.area2(0, 0);
+                    break;
+                case 3:
+                    area3(0, 0);
+                    break;
+                case 4:
+                    area4();
+                    break;
+                case 5:
+                    System.out.println("exit");
+                    break;
+            }
+
+        } while (option != 5);
     }
 }
 
@@ -92,103 +98,105 @@ class arrays {
             System.out.println("input the value of number" + (i + 1) + ":");
             a[i] = input.nextInt();
         }
+        int option;
+        do {
+            System.out.println("Array of a:" + Arrays.toString(a));
+            System.out.println("you may choose your choice below:");
+            System.out.println("1.sort");
+            System.out.println("2.insert");
+            System.out.println("3.delete");
+            System.out.println("4.search");
+            System.out.println("5.update");
+            System.out.println("6.exit");
+            System.out.println("you may enter your choice here:");
+            option = input.nextInt();
 
-        System.out.println("Array of a:" + Arrays.toString(a));
-        System.out.println("you may choose your choice below:");
-        System.out.println("1.sort");
-        System.out.println("2.insert");
-        System.out.println("3.delete");
-        System.out.println("4.search");
-        System.out.println("5.update");
-        System.out.println("6.exit");
-        System.out.println("you may enter your choice here:");
-        int option = input.nextInt();
-
-        switch (option) {
-            case 1:
-                System.out.println("sorting");
-                Arrays.sort(a);
-                System.out.println("Array after sorting:" + Arrays.toString(a));
-                break;
-
-            case 2:
-                System.out.println("inserting");
-                System.out.println("new position:");
-                int pos = input.nextInt();
-                if (pos < 0 || pos > a.length) {
-                    System.out.println("Invalid position");
+            switch (option) {
+                case 1:
+                    System.out.println("sorting");
+                    Arrays.sort(a);
+                    System.out.println("Array after sorting:" + Arrays.toString(a));
                     break;
-                }
 
-                System.out.println("value to insert:");
-                int value = input.nextInt();
-                int[] newarray = new int[a.length + 1];
-
-                for (int i = 0; i < pos; i++) {
-                    newarray[i] = a[i];
-                }
-                newarray[pos] = value;
-                for (int i = pos; i < a.length; i++) {
-                    newarray[i + 1] = a[i];
-                }
-
-                a = newarray;
-                System.out.println("Arrays a:" + Arrays.toString(a));
-                break;
-
-            case 3:
-                System.out.println("delete");
-                System.out.println("position to delete:");
-                int pos1 = input.nextInt();
-                if (pos1 < 0 || pos1 >= a.length) {
-                    System.out.println("invalid position");
-                    break;
-                }
-                int[] newarrays1 = new int[a.length - 1];
-                for (int i = 0; i < pos1; i++) {
-                    newarrays1[i] = a[i];
-                }
-                for (int i = pos1; i < a.length - 1; i++) {
-                    newarrays1[i] = a[i + 1];
-                }
-                a = newarrays1;
-                System.out.println("Array a:" + Arrays.toString(a));
-                break;
-            case 4:
-                System.out.println("search");
-                System.out.println("value to search:");
-                int x = input.nextInt();
-                boolean found = false;
-                for (int i = 0; i < n; i++) {
-                    if (x == a[i]) {
-                        System.out.println("found!!!");
-                        found = true;
-                        System.out.println("your value is at index " + i);
+                case 2:
+                    System.out.println("inserting");
+                    System.out.println("new position:");
+                    int pos = input.nextInt();
+                    if (pos < 0 || pos > a.length) {
+                        System.out.println("Invalid position");
                         break;
                     }
-                }
-                if (!found) {
-                    System.out.println("not found");
-                }
-                break;
-            case 5:
-                System.out.println("update");
-                System.out.println("position to update");
-                int pos2 = input.nextInt();
-                if (pos2 < 0 && pos2 < a.length) {
-                    System.out.println("invalid position");
-                    break;
-                }
-                System.out.println("value to update:");
-                int value2 = input.nextInt();
-                a[pos2] = value2;
-                System.out.println("Array a:" + Arrays.toString(a));
-                break;
-            case 6:
-                System.out.println("exit");
-                break;
 
-        }
+                    System.out.println("value to insert:");
+                    int value = input.nextInt();
+                    int[] newarray = new int[a.length + 1];
+
+                    for (int i = 0; i < pos; i++) {
+                        newarray[i] = a[i];
+                    }
+                    newarray[pos] = value;
+                    for (int i = pos; i < a.length; i++) {
+                        newarray[i + 1] = a[i];
+                    }
+
+                    a = newarray;
+                    System.out.println("Arrays a:" + Arrays.toString(a));
+                    break;
+
+                case 3:
+                    System.out.println("delete");
+                    System.out.println("position to delete:");
+                    int pos1 = input.nextInt();
+                    if (pos1 < 0 || pos1 >= a.length) {
+                        System.out.println("invalid position");
+                        break;
+                    }
+                    int[] newarrays1 = new int[a.length - 1];
+                    for (int i = 0; i < pos1; i++) {
+                        newarrays1[i] = a[i];
+                    }
+                    for (int i = pos1; i < a.length - 1; i++) {
+                        newarrays1[i] = a[i + 1];
+                    }
+                    a = newarrays1;
+                    System.out.println("Array a:" + Arrays.toString(a));
+                    break;
+                case 4:
+                    System.out.println("search");
+                    System.out.println("value to search:");
+                    int x = input.nextInt();
+                    boolean found = false;
+                    for (int i = 0; i < n; i++) {
+                        if (x == a[i]) {
+                            System.out.println("found!!!");
+                            found = true;
+                            System.out.println("your value is at index " + i);
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        System.out.println("not found");
+                    }
+                    break;
+                case 5:
+                    System.out.println("update");
+                    System.out.println("position to update");
+                    int pos2 = input.nextInt();
+                    if (pos2 < 0 && pos2 < a.length) {
+                        System.out.println("invalid position");
+                        break;
+                    }
+                    System.out.println("value to update:");
+                    int value2 = input.nextInt();
+                    a[pos2] = value2;
+                    System.out.println("Array a:" + Arrays.toString(a));
+                    break;
+                case 6:
+                    System.out.println("exit");
+                    break;
+
+            }
+        } while (option != 6);
     }
 }
 
